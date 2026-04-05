@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<title>ОГЭ: Weather · All in One</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+    body {
+        margin: 0;
+        padding: 12px;
+        font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        background: #eef9f7;
+        color: #1f3a37;
+    }
+    .app {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #fbfffe;
+        border-radius: 28px;
+        border: 1px solid #bfe9e2;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+    .top {
+        padding: 18px 16px 12px;
+        text-align: center;
+        border-bottom: 3px solid #2ec8b6;
+        background: linear-gradient(180deg, #fbfffe 0%, #f4fffc 100%);
+    }
+    h1 {
+        margin: 0 0 8px 0;
+        font-size: 1.85rem;
+        color: #138c80;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .subtitle {
+        display: inline-block;
+        background: #def8f3;
+        color: #12756c;
+        border: 1px solid #a9e7de;
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-weight: 700;
+        font-size: 1rem;
+    }
+    .tabs {
+        display: flex;
+        gap: 10px;
+        padding: 14px 12px 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        background: #fbfffe;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+    }
+    .tab-btn {
+        border: 1px solid #bfe9e2;
+        background: #eefaf8;
+        color: #145a53;
+        border-radius: 999px;
+        padding: 12px 16px;
+        font-weight: 800;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: .2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        flex: 1 1 220px;
+        max-width: 280px;
+    }
+    .tab-btn.active {
+        background: #2ec8b6;
+        color: white;
+        border-color: #22b8a7;
+        box-shadow: 0 6px 14px rgba(46,200,182,0.22);
+    }
+    .panel-wrap {
+        padding: 12px;
+    }
+    .panel {
+        display: none;
+        background: #f7fffd;
+        border: 2px solid #bfe9e2;
+        border-radius: 24px;
+        overflow: hidden;
+    }
+    .panel.active {
+        display: block;
+    }
+    .iframe-holder {
+        width: 100%;
+        background: white;
+    }
+    iframe {
+        width: 100%;
+        border: 0;
+        display: block;
+        min-height: 1200px;
+        background: white;
+        border-radius: 22px;
+    }
+    .hint {
+        padding: 0 16px 14px;
+        text-align: center;
+        color: #355b56;
+        font-size: 0.92rem;
+    }
+    @media (max-width: 700px) {
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+        }
+        body {
+            padding: 0;
+            background: #eef9f7;
+        }
+        .app {
+            border-radius: 0;
+            border-left: 0;
+            border-right: 0;
+            min-height: 100dvh;
+            box-shadow: none;
+        }
+        .top {
+            padding: 14px 10px 10px;
+        }
+        h1 {
+            font-size: 1.32rem;
+            line-height: 1.25;
+        }
+        .subtitle {
+            font-size: 0.88rem;
+            padding: 6px 10px;
+        }
+        .tabs {
+            position: sticky;
+            top: 0;
+            padding: 8px 8px 0;
+            gap: 8px;
+            display: grid;
+            grid-template-columns: 1fr;
+            background: #fbfffe;
+        }
+        .tab-btn {
+            width: 100%;
+            max-width: none;
+            min-height: 48px;
+            font-size: 0.9rem;
+            padding: 12px 12px;
+            justify-content: center;
+        }
+        .hint {
+            padding: 6px 10px 10px;
+            font-size: 0.86rem;
+        }
+        .panel-wrap {
+            padding: 6px;
+        }
+        .panel {
+            border-radius: 18px;
+        }
+        iframe {
+            min-height: 820px;
+            border-radius: 18px;
+        }
+    }
+    @media (max-width: 420px) {
+        h1 {
+            font-size: 1.18rem;
+        }
+        .subtitle {
+            font-size: 0.8rem;
+        }
+        .tab-btn {
+            font-size: 0.84rem;
+            padding: 11px 10px;
+        }
+        .panel-wrap {
+            padding: 4px;
+        }
+        iframe {
+            min-height: 760px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top">
+        <h1><i class="fas fa-cloud-sun-rain"></i> Weather Practice <span style="font-size:1.45rem;">☀️🌧️❄️</span></h1>
+        <div class="subtitle">ОГЭ: Word Formation · Grammar · Email</div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="word"><i class="fas fa-spell-check"></i> WORD FORMATION</button>
+        <button class="tab-btn" data-tab="grammar"><i class="fas fa-pen"></i> GRAMMAR</button>
+        <button class="tab-btn" data-tab="email"><i class="fas fa-envelope-open-text"></i> EMAIL</button>
+    </div>
+
+    <div class="hint">Нажми на вкладку сверху, чтобы открыть нужное задание.</div>
+
+    <div class="panel-wrap">
+        <section class="panel active" id="panel-word">
+            <div class="iframe-holder">
+                <iframe id="frame-word" title="Word Formation" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover&quot;&gt;
+    &lt;title&gt;ОГЭ: Natural Disasters · Sunshine · Snow&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css&quot;&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+            font-family: &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: #eef7f6;
+            margin: 0;
+            padding: 12px;
+            color: #18363a;
+            line-height: 1.4;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: #fbfffe;
+            border-radius: 28px;
+            padding: 16px 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #bfe6e1;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #52b7a5;
+            padding-bottom: 12px;
+        }
+        h1 {
+            color: #177f78;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0 0 5px 0;
+        }
+        .subtitle {
+            background: #def5f0;
+            border-radius: 40px;
+            padding: 6px 14px;
+            display: inline-block;
+            font-weight: bold;
+            color: #0f6c66;
+            font-size: 1rem;
+            border: 1px solid #bde8df;
+        }
+        .instructions {
+            background: #eefaf8;
+            padding: 12px 16px;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #52b7a5;
+            font-size: 0.9rem;
+        }
+        .page {
+            background: #f7fcfb;
+            padding: 16px 14px;
+            border-radius: 24px;
+            margin-bottom: 24px;
+            border: 2px solid #c8ebe5;
+            transition: all 0.2s;
+            display: none;
+        }
+        .page.active {
+            display: block;
+            border-color: #28a394;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+        .page.completed {
+            background: #eef9e8;
+            border-color: #8fc778;
+        }
+        .page-number {
+            background: #28a394;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            margin-right: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-size: 1rem;
+        }
+        .text-content {
+            font-size: 1rem;
+            line-height: 1.7;
+            background: #ffffffeb;
+            padding: 12px 14px;
+            border-radius: 20px;
+            overflow-x: auto;
+        }
+        .word-to-change {
+            background: #dbf6f0;
+            font-weight: 700;
+            color: #0e766d;
+            padding: 2px 6px;
+            border-radius: 16px;
+            margin-right: 4px;
+            border: 1px solid #afe6dc;
+            font-size: 0.9rem;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .input-container {
+            display: inline-block;
+            position: relative;
+            width: auto;
+            min-width: 105px;
+            max-width: 150px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .answer-input {
+            width: 100%;
+            padding: 8px 10px;
+            font-size: 0.9rem;
+            border: 2px solid #9cd7cc;
+            border-radius: 40px;
+            text-align: center;
+            background: white;
+            transition: 0.2s;
+        }
+        .answer-input:focus {
+            outline: none;
+            border-color: #28a394;
+            box-shadow: 0 0 0 3px #dff5f0;
+        }
+        .correct { border-color: #2e8b57; background: #e6f4ea; }
+        .incorrect { border-color: #d9534f; background: #ffe6e5; }
+        .feedback-icon {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.9rem;
+        }
+        .explanation {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #eefaf8;
+            border-radius: 18px;
+            margin-top: 10px;
+            border-left: 4px solid #28a394;
+        }
+        .explanation.show {
+            max-height: 650px;
+            padding: 12px 14px;
+            border: 1px solid #c8ebe5;
+        }
+        .explanation-content { display: flex; flex-direction: column; gap: 10px; }
+        @media (min-width: 640px) {
+            .explanation-content { flex-direction: row; gap: 16px; }
+            .explanation-content &gt; div { flex: 1; }
+        }
+        .hints-section {
+            background: #e7f8f4;
+            padding: 10px 14px;
+            border-radius: 20px;
+            margin-top: 16px;
+        }
+        .word-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+        .word-item {
+            background: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: bold;
+            color: #0f6c66;
+            border: 1px solid #bde8df;
+            font-size: 0.85rem;
+        }
+        .page-check-btn {
+            background: #28a394;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin: 16px auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: white;
+            width: 100%;
+            max-width: 300px;
+        }
+        .page-check-btn:active { transform: scale(0.97); background: #1d8c80; }
+        .page-check-btn:disabled { opacity: 0.5; transform: none; cursor: not-allowed; }
+        .controls { display: flex; justify-content: center; gap: 12px; margin: 25px 0 12px; flex-wrap: wrap; }
+        button {
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            background: #dff5f0;
+            color: #145851;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            touch-action: manipulation;
+        }
+        button:active { transform: scale(0.96); background: #cceee7; }
+        .page-navigation { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .page-btn {
+            background: #edf9f6;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+            border: 1px solid #c8ebe5;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .page-btn.active { background: #28a394; color: white; border-color: #1d8c80; }
+        .page-btn.completed { background: #8bc34a; color: white; border-color: #6f9e3a; }
+        .progress-container { background: #d7efe9; height: 8px; border-radius: 12px; margin: 12px 0 8px; overflow: hidden; }
+        .progress-bar { background: #28a394; width: 0%; height: 100%; border-radius: 12px; transition: width 0.3s; }
+        .progress-text { text-align: center; font-weight: bold; margin-bottom: 8px; font-size: 0.85rem; }
+        .status-correct, .status-incorrect, .status-empty {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .error-message {
+            background: #fff0ed;
+            border-left: 6px solid #e65c4f;
+            padding: 10px 14px;
+            border-radius: 18px;
+            margin: 12px 0;
+            display: none;
+            font-size: 0.85rem;
+        }
+        .completion-message {
+            text-align: center;
+            background: #eef9e8;
+            padding: 30px 20px;
+            border-radius: 36px;
+            display: none;
+            margin-top: 20px;
+        }
+        .celebration-text { font-size: 1.6rem; font-weight: bold; color: #177f78; }
+        .score-display { background: white; padding: 8px 16px; border-radius: 40px; display: inline-block; margin: 15px 0; font-size: 1rem; }
+        .hidden { display: none; }
+        .review-notice { background: #dbf6f0; padding: 6px 14px; border-radius: 40px; text-align: center; margin-bottom: 16px; font-size: 0.85rem; display: none; }
+        .nav-controls { display: flex; justify-content: center; margin-top: 12px; gap: 15px; }
+        .correct-answer { background: #d9f0d0; padding: 2px 10px; border-radius: 30px; font-weight: bold; color: #2b6e3c; margin: 0 2px; font-size: 0.9rem; }
+        .simple-rule { font-size: 0.85rem; line-height: 1.4; color: #285057; }
+        @media (max-width: 550px) {
+            .container { padding: 12px; }
+            .text-content { font-size: 0.95rem; }
+            .input-container { min-width: 85px; max-width: 120px; }
+            .answer-input { padding: 7px 8px; font-size: 0.85rem; }
+            .page-check-btn { padding: 10px 16px; font-size: 0.9rem; max-width: 250px; }
+            .page-btn { padding: 5px 12px; font-size: 0.75rem; }
+            h1 { font-size: 1.5rem; }
+            .word-to-change { font-size: 0.85rem; white-space: normal; }
+        }
+        @media (max-width: 420px) {
+            .input-container { min-width: 70px; max-width: 100px; }
+            .answer-input { font-size: 0.8rem; }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;container&quot;&gt;
+    &lt;header&gt;
+        &lt;h1&gt;&lt;i class=&quot;fas fa-cloud-sun-rain&quot;&gt;&lt;/i&gt; Weather &amp; Nature &lt;span style=&quot;font-size:1.5rem;&quot;&gt;🌪️☀️❄️&lt;/span&gt; Word Formation&lt;/h1&gt;
+        &lt;div class=&quot;subtitle&quot;&gt;ОГЭ: словообразование · Natural Disasters / Sunshine / Snow&lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;div class=&quot;instructions&quot;&gt;
+        &lt;i class=&quot;fas fa-info-circle&quot;&gt;&lt;/i&gt; &lt;strong&gt;Как работать:&lt;/strong&gt; заполни все пропуски → нажми «ПРОВЕРИТЬ».&lt;br&gt;
+        ✅ Всё верно — страница станет зелёной. ❌ Если есть ошибки, появятся пояснения под словами.&lt;br&gt;
+        🔁 Между страницами можно переключаться в любом порядке. После проверки ответы сохраняются.&lt;br&gt;
+        🎯 Когда все страницы будут выполнены верно, появится итоговый экран.
+    &lt;/div&gt;
+
+    &lt;div id=&quot;review-notice&quot; class=&quot;review-notice&quot;&gt;&lt;i class=&quot;fas fa-eye&quot;&gt;&lt;/i&gt; Режим просмотра: все выполненные страницы с ответами и правилами&lt;/div&gt;
+
+    &lt;div class=&quot;page-navigation&quot; id=&quot;page-navigation&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;progress-container&quot;&gt;&lt;div class=&quot;progress-bar&quot; id=&quot;progress-bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;progress-text&quot; id=&quot;progress-text&quot;&gt;Страница 1 из 3&lt;/div&gt;
+
+    &lt;div id=&quot;pages-container&quot;&gt;&lt;/div&gt;
+
+    &lt;div class=&quot;controls&quot;&gt;
+        &lt;button id=&quot;restart-page-btn&quot;&gt;&lt;i class=&quot;fas fa-redo-alt&quot;&gt;&lt;/i&gt; Начать страницу заново&lt;/button&gt;
+        &lt;button id=&quot;restart-btn&quot;&gt;&lt;i class=&quot;fas fa-sync-alt&quot;&gt;&lt;/i&gt; Начать всё заново&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;nav-controls&quot;&gt;
+        &lt;button id=&quot;view-all-btn&quot; class=&quot;hidden&quot;&gt;&lt;i class=&quot;fas fa-eye&quot;&gt;&lt;/i&gt; Просмотреть все&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;error-message&quot; class=&quot;error-message&quot;&gt;
+        &lt;i class=&quot;fas fa-exclamation-triangle&quot;&gt;&lt;/i&gt; &lt;strong&gt;Есть ошибки!&lt;/strong&gt; Исправь ответы и нажми «ПРОВЕРИТЬ» снова.
+    &lt;/div&gt;
+    &lt;div id=&quot;completion-message&quot; class=&quot;completion-message&quot;&gt;
+        &lt;div class=&quot;celebration-text&quot;&gt;✨ Отлично! Все задания по словообразованию выполнены! ✨&lt;/div&gt;
+        &lt;div&gt;&lt;i class=&quot;fas fa-trophy&quot; style=&quot;font-size: 2.5rem; color:#28a394;&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;div class=&quot;score-display&quot; id=&quot;score-display&quot;&gt;&lt;/div&gt;
+        &lt;p&gt;Ты хорошо потренировал словообразование по темам природных явлений и погоды.&lt;/p&gt;
+        &lt;button id=&quot;restart-from-completion&quot;&gt;&lt;i class=&quot;fas fa-redo&quot;&gt;&lt;/i&gt; Пройти заново&lt;/button&gt;
+        &lt;button id=&quot;review-pages&quot; style=&quot;margin-left: 12px;&quot;&gt;&lt;i class=&quot;fas fa-book-open&quot;&gt;&lt;/i&gt; Просмотреть все&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const pagesData = [
+    {
+        id: 1,
+        title: &quot;🌪️ Natural disasters&quot;,
+        content: `People in Britain often talk about climate and weather. They usually complain about their &lt;span class=&quot;word-to-change&quot;&gt;CHANGE&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;0&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; weather. However, there are parts of the world where extreme weather causes real dangers to the &lt;span class=&quot;word-to-change&quot;&gt;POPULATE&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;1&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt;. Sandstorms, tornadoes and floods &lt;span class=&quot;word-to-change&quot;&gt;REGULAR&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;2&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; cause massive destruction. Lots of people become &lt;span class=&quot;word-to-change&quot;&gt;HOME&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;3&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt;. To prevent this destruction, it’s important to forecast disasters in advance. Japan is the world &lt;span class=&quot;word-to-change&quot;&gt;LEAD&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;4&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; in using new technology for this purpose. The Japanese have also worked out an &lt;span class=&quot;word-to-change&quot;&gt;INFORM&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;5&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; system of informing people: phone companies automatically notify their customers about emergencies and disasters. These warnings are very efficient, and free of charge.`,
+        words: [
+            { base: &quot;CHANGE&quot;, answer: &quot;changeable&quot;, translation: &quot;переменчивый&quot;, explanation: &quot;Перед weather нужно прилагательное. Change → changeable.&quot; },
+            { base: &quot;POPULATE&quot;, answer: &quot;population&quot;, translation: &quot;население&quot;, explanation: &quot;После dangers to the нужно существительное. Populate → population.&quot; },
+            { base: &quot;REGULAR&quot;, answer: &quot;regularly&quot;, translation: &quot;регулярно&quot;, explanation: &quot;Перед cause нужен наречный признак действия. Regular → regularly.&quot; },
+            { base: &quot;HOME&quot;, answer: &quot;homeless&quot;, translation: &quot;бездомными&quot;, explanation: &quot;После become нужно прилагательное. Home → homeless.&quot; },
+            { base: &quot;LEAD&quot;, answer: &quot;leader&quot;, translation: &quot;лидер&quot;, explanation: &quot;После is the world нужен существительный объект. Lead → leader.&quot; },
+            { base: &quot;INFORM&quot;, answer: &quot;informative&quot;, translation: &quot;информативная / оповещающая&quot;, explanation: &quot;Перед system нужно прилагательное. Inform → informative.&quot; }
+        ]
+    },
+    {
+        id: 2,
+        title: &quot;☀️ Sunshine&quot;,
+        content: `Scientists have found that there is a direct &lt;span class=&quot;word-to-change&quot;&gt;CONNECT&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;1&quot; data-word=&quot;0&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; between sunshine and our good mood. They noticed that people are kinder and more &lt;span class=&quot;word-to-change&quot;&gt;HELP&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;1&quot; data-word=&quot;1&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; and easy-going when the sun is out. Sunlight &lt;span class=&quot;word-to-change&quot;&gt;DEFINITE&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;1&quot; data-word=&quot;2&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; improves negative moods and makes us feel less tired and more energetic. On the other hand, when it is hot people did not feel &lt;span class=&quot;word-to-change&quot;&gt;COMFORT&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;1&quot; data-word=&quot;3&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt;. On &lt;span class=&quot;word-to-change&quot;&gt;RAIN&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;1&quot; data-word=&quot;4&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; days people say they&#x27;re less satisfied with their lives. But whatever the weather is, it’s important to spend enough time outdoors. Fresh air and sports can make any day feel &lt;span class=&quot;word-to-change&quot;&gt;FANTASY&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;1&quot; data-word=&quot;5&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt;!`,
+        words: [
+            { base: &quot;CONNECT&quot;, answer: &quot;connection&quot;, translation: &quot;связь&quot;, explanation: &quot;После a direct нужно существительное. Connect → connection.&quot; },
+            { base: &quot;HELP&quot;, answer: &quot;helpful&quot;, translation: &quot;доброжелательные / готовые помочь&quot;, explanation: &quot;После more нужно прилагательное. Help → helpful.&quot; },
+            { base: &quot;DEFINITE&quot;, answer: &quot;definitely&quot;, translation: &quot;определённо&quot;, explanation: &quot;Перед improves нужно наречие. Definite → definitely.&quot; },
+            { base: &quot;COMFORT&quot;, answer: &quot;comfortable&quot;, translation: &quot;комфортно&quot;, explanation: &quot;После feel нужно прилагательное. Comfort → comfortable.&quot; },
+            { base: &quot;RAIN&quot;, answer: &quot;rainy&quot;, translation: &quot;дождливые&quot;, explanation: &quot;Перед days нужно прилагательное. Rain → rainy.&quot; },
+            { base: &quot;FANTASY&quot;, answer: &quot;fantastic&quot;, translation: &quot;прекрасным / фантастическим&quot;, explanation: &quot;После feel нужно прилагательное. Fantasy → fantastic.&quot; }
+        ]
+    },
+    {
+        id: 3,
+        title: &quot;❄️ Snow&quot;,
+        content: `The Turners were not used to snow. The most they ever got in Birmingham was an inch or so each winter. Even that happened quite &lt;span class=&quot;word-to-change&quot;&gt;RARE&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;2&quot; data-word=&quot;0&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt;. The &lt;span class=&quot;word-to-change&quot;&gt;FUN&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;2&quot; data-word=&quot;1&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; thing was that a tiny bit of snow was enough to cancel school and even to close some businesses. One night, in March of 1993, something very &lt;span class=&quot;word-to-change&quot;&gt;EXCITE&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;2&quot; data-word=&quot;2&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; happened. Very cold air from Canada created the ‘Storm of the Century’. When the Turner kids woke up on Saturday morning, there were 17 inches of &lt;span class=&quot;word-to-change&quot;&gt;WONDER&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;2&quot; data-word=&quot;3&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; snow as far as the eye could see. The Turners were in shock. They had no idea what to do. Though Mr. Turner was an experienced &lt;span class=&quot;word-to-change&quot;&gt;DRIVE&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;2&quot; data-word=&quot;4&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; he chose to leave his car in the garage. He wanted the whole family to stay at home but it was natural for the kids to &lt;span class=&quot;word-to-change&quot;&gt;AGREE&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;2&quot; data-word=&quot;5&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; with him. They put on the warmest clothes they had and ran outside to enjoy the snow.`,
+        words: [
+            { base: &quot;RARE&quot;, answer: &quot;rarely&quot;, translation: &quot;редко&quot;, explanation: &quot;После happened нужно наречие. Rare → rarely.&quot; },
+            { base: &quot;FUN&quot;, answer: &quot;funny&quot;, translation: &quot;забавная&quot;, explanation: &quot;Перед thing нужно прилагательное. Fun → funny.&quot; },
+            { base: &quot;EXCITE&quot;, answer: &quot;exciting&quot;, translation: &quot;захватывающее&quot;, explanation: &quot;После something very нужно прилагательное. Excite → exciting.&quot; },
+            { base: &quot;WONDER&quot;, answer: &quot;wonderful&quot;, translation: &quot;чудесного&quot;, explanation: &quot;Перед snow нужно прилагательное. Wonder → wonderful.&quot; },
+            { base: &quot;DRIVE&quot;, answer: &quot;driver&quot;, translation: &quot;водитель&quot;, explanation: &quot;После an experienced нужен человек. Drive → driver.&quot; },
+            { base: &quot;AGREE&quot;, answer: &quot;disagree&quot;, translation: &quot;не согласиться&quot;, explanation: &quot;По смыслу дети не согласились сидеть дома. Agree → disagree.&quot; }
+        ]
+    }
+];
+
+let currentPage = 0;
+let userAnswers = Array.from({ length: pagesData.length }, () =&gt; []);
+let pageCompleted = Array.from({ length: pagesData.length }, () =&gt; false);
+let pageEverChecked = Array.from({ length: pagesData.length }, () =&gt; false);
+let allPagesDone = false;
+let reviewMode = false;
+
+function saveAnswer(pageIdx, wordIdx, value) {
+    userAnswers[pageIdx][wordIdx] = value.trim();
+}
+
+function restoreExplanationsForPage(pageIdx) {
+    const page = pagesData[pageIdx];
+    for (let i = 0; i &lt; page.words.length; i++) {
+        const userAns = (userAnswers[pageIdx] &amp;&amp; userAnswers[pageIdx][i]) || &#x27;&#x27;;
+        const correctAns = page.words[i].answer;
+        const isCorrect = userAns.trim().toLowerCase() === correctAns.toLowerCase();
+        const explDiv = document.getElementById(`expl-${pageIdx}-${i}`);
+        if (!explDiv) continue;
+        if (userAns.trim() === &#x27;&#x27;) {
+            explDiv.classList.remove(&#x27;show&#x27;);
+            continue;
+        }
+        const w = page.words[i];
+        if (isCorrect) {
+            explDiv.innerHTML = `&lt;h4&gt;&lt;i class=&quot;fas fa-check-circle&quot; style=&quot;color:#2e8b57;&quot;&gt;&lt;/i&gt; Верно! ${w.base} → ${w.answer}&lt;/h4&gt;&lt;div class=&quot;explanation-content&quot;&gt;&lt;div&gt;&lt;strong&gt;Перевод:&lt;/strong&gt; ${w.translation}&lt;/div&gt;&lt;div class=&quot;simple-rule&quot;&gt;&lt;strong&gt;Правило:&lt;/strong&gt; ${w.explanation}&lt;/div&gt;&lt;/div&gt;`;
+        } else {
+            explDiv.innerHTML = `&lt;h4&gt;&lt;i class=&quot;fas fa-info-circle&quot;&gt;&lt;/i&gt; Слово &lt;span class=&quot;word-to-change&quot;&gt;${w.base}&lt;/span&gt; → &lt;span class=&quot;correct-answer&quot;&gt;${w.answer}&lt;/span&gt;&lt;/h4&gt;&lt;div class=&quot;explanation-content&quot;&gt;&lt;div&gt;&lt;strong&gt;📖 Перевод:&lt;/strong&gt; ${w.translation}&lt;br&gt;&lt;span style=&quot;color:#b45309;&quot;&gt;Ваш ответ: ${userAns.trim()}&lt;/span&gt;&lt;br&gt;✅ Правильно: ${w.answer}&lt;/div&gt;&lt;div class=&quot;simple-rule&quot;&gt;&lt;strong&gt;🧠 Правило:&lt;/strong&gt; ${w.explanation}&lt;/div&gt;&lt;/div&gt;`;
+        }
+        explDiv.classList.add(&#x27;show&#x27;);
+    }
+}
+
+function renderPages() {
+    const container = document.getElementById(&#x27;pages-container&#x27;);
+    container.innerHTML = &#x27;&#x27;;
+    for (let i = 0; i &lt; pagesData.length; i++) {
+        const page = pagesData[i];
+        const isActive = i === currentPage &amp;&amp; !reviewMode;
+        const showPage = (reviewMode &amp;&amp; pageCompleted[i]) || isActive;
+        const pageDiv = document.createElement(&#x27;div&#x27;);
+        pageDiv.className = `page ${pageCompleted[i] ? &#x27;completed&#x27; : &#x27;&#x27;} ${isActive ? &#x27;active&#x27; : &#x27;&#x27;}`;
+        pageDiv.id = `page-${i}`;
+        pageDiv.style.display = showPage ? &#x27;block&#x27; : &#x27;none&#x27;;
+
+        let statusHtml = &#x27;&#x27;;
+        if (pageCompleted[i]) statusHtml = `&lt;span class=&quot;status-correct&quot;&gt;&lt;i class=&quot;fas fa-check-circle&quot;&gt;&lt;/i&gt; Выполнено!&lt;/span&gt;`;
+        else if (!reviewMode &amp;&amp; i === currentPage) statusHtml = `&lt;span class=&quot;status-empty&quot;&gt;&lt;i class=&quot;far fa-hourglass-half&quot;&gt;&lt;/i&gt; Готов к проверке&lt;/span&gt;`;
+        else statusHtml = `&lt;span class=&quot;status-empty&quot;&gt;&lt;/span&gt;`;
+
+        let contentHtml = `&lt;div class=&quot;task-status&quot;&gt;${statusHtml}&lt;/div&gt;&lt;h3&gt;&lt;span class=&quot;page-number&quot;&gt;${page.id}&lt;/span&gt; ${page.title}&lt;/h3&gt;&lt;div class=&quot;text-content&quot;&gt;`;
+
+        if (reviewMode &amp;&amp; pageCompleted[i]) {
+            let reviewContent = page.content;
+            page.words.forEach((w, wi) =&gt; {
+                const regex = new RegExp(`&lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;${i}&quot; data-word=&quot;${wi}&quot; placeholder=&quot;\\.\\.\\.&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt;`, &#x27;g&#x27;);
+                reviewContent = reviewContent.replace(regex, `&lt;span class=&quot;correct-answer&quot;&gt;${w.answer}&lt;/span&gt;`);
+            });
+            contentHtml += reviewContent + `&lt;/div&gt;`;
+            pageDiv.innerHTML = contentHtml;
+            const explanationsContainer = document.createElement(&#x27;div&#x27;);
+            page.words.forEach(w =&gt; {
+                const expl = document.createElement(&#x27;div&#x27;);
+                expl.className = &#x27;explanation show&#x27;;
+                expl.innerHTML = `&lt;h4&gt;&lt;i class=&quot;fas fa-graduation-cap&quot;&gt;&lt;/i&gt; Слово &lt;span class=&quot;word-to-change&quot;&gt;${w.base}&lt;/span&gt; → &lt;span class=&quot;correct-answer&quot;&gt;${w.answer}&lt;/span&gt;&lt;/h4&gt;&lt;div class=&quot;explanation-content&quot;&gt;&lt;div&gt;&lt;strong&gt;📖 Перевод:&lt;/strong&gt; ${w.translation}&lt;/div&gt;&lt;div class=&quot;simple-rule&quot;&gt;&lt;strong&gt;🧠 Простое правило:&lt;/strong&gt; ${w.explanation}&lt;/div&gt;&lt;/div&gt;`;
+                explanationsContainer.appendChild(expl);
+            });
+            pageDiv.appendChild(explanationsContainer);
+        } else if (i === currentPage &amp;&amp; !reviewMode) {
+            contentHtml += page.content;
+            contentHtml += `&lt;/div&gt;&lt;div class=&quot;hints-section&quot;&gt;&lt;p&gt;&lt;i class=&quot;fas fa-lightbulb&quot;&gt;&lt;/i&gt; Слова для преобразования:&lt;/p&gt;&lt;div class=&quot;word-list&quot;&gt;`;
+            page.words.forEach(w =&gt; { contentHtml += `&lt;div class=&quot;word-item&quot;&gt;${w.base}&lt;/div&gt;`; });
+            contentHtml += `&lt;/div&gt;&lt;/div&gt;&lt;button class=&quot;page-check-btn&quot; data-page=&quot;${i}&quot;&gt;&lt;i class=&quot;fas fa-check-double&quot;&gt;&lt;/i&gt; ПРОВЕРИТЬ ОТВЕТЫ&lt;/button&gt;`;
+            pageDiv.innerHTML = contentHtml;
+            for (let wi = 0; wi &lt; page.words.length; wi++) {
+                const explDiv = document.createElement(&#x27;div&#x27;);
+                explDiv.id = `expl-${i}-${wi}`;
+                explDiv.className = &#x27;explanation&#x27;;
+                pageDiv.appendChild(explDiv);
+            }
+        } else {
+            let placeholderContent = page.content;
+            page.words.forEach((_, wi) =&gt; {
+                const regex = new RegExp(`&lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;${i}&quot; data-word=&quot;${wi}&quot; placeholder=&quot;\\.\\.\\.&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt;`, &#x27;g&#x27;);
+                placeholderContent = placeholderContent.replace(regex, &#x27;[...]&#x27;);
+            });
+            contentHtml += placeholderContent + `&lt;/div&gt;`;
+            pageDiv.innerHTML = contentHtml;
+        }
+        container.appendChild(pageDiv);
+    }
+
+    if (!reviewMode) attachInputEventsAndFill();
+    attachCheckEvents();
+    updatePageCheckButtonState();
+    if (!reviewMode &amp;&amp; pageEverChecked[currentPage]) restoreExplanationsForPage(currentPage);
+}
+
+function attachInputEventsAndFill() {
+    document.querySelectorAll(&#x27;.answer-input&#x27;).forEach(inp =&gt; {
+        inp.removeEventListener(&#x27;input&#x27;, handleInput);
+        inp.addEventListener(&#x27;input&#x27;, handleInput);
+        const pg = parseInt(inp.dataset.page, 10);
+        const wd = parseInt(inp.dataset.word, 10);
+        if (userAnswers[pg] &amp;&amp; userAnswers[pg][wd]) inp.value = userAnswers[pg][wd];
+        const ans = pagesData[pg].words[wd].answer.toLowerCase();
+        const cur = inp.value.trim().toLowerCase();
+        if (cur &amp;&amp; cur === ans) { inp.classList.add(&#x27;correct&#x27;); inp.classList.remove(&#x27;incorrect&#x27;); }
+        else if (cur) { inp.classList.add(&#x27;incorrect&#x27;); inp.classList.remove(&#x27;correct&#x27;); }
+        else { inp.classList.remove(&#x27;correct&#x27;, &#x27;incorrect&#x27;); }
+    });
+}
+
+function handleInput(e) {
+    const inp = e.target;
+    const pg = parseInt(inp.dataset.page, 10);
+    const wd = parseInt(inp.dataset.word, 10);
+    saveAnswer(pg, wd, inp.value);
+    inp.classList.remove(&#x27;correct&#x27;, &#x27;incorrect&#x27;);
+    const iconDiv = inp.parentElement.querySelector(&#x27;.feedback-icon&#x27;);
+    if (iconDiv) iconDiv.innerHTML = &#x27;&#x27;;
+    const explDiv = document.getElementById(`expl-${pg}-${wd}`);
+    if (explDiv) explDiv.classList.remove(&#x27;show&#x27;);
+    pageEverChecked[pg] = false;
+    if (pageCompleted[pg]) pageCompleted[pg] = false;
+    document.getElementById(&#x27;error-message&#x27;).style.display = &#x27;none&#x27;;
+    updatePageCheckButtonState();
+    const statusDiv = document.querySelector(`#page-${pg} .task-status`);
+    if (statusDiv &amp;&amp; pg === currentPage) statusDiv.innerHTML = `&lt;span class=&quot;status-empty&quot;&gt;&lt;i class=&quot;far fa-hourglass-half&quot;&gt;&lt;/i&gt; Готов к проверке&lt;/span&gt;`;
+    const pageDiv = document.getElementById(`page-${pg}`);
+    if (pageDiv) pageDiv.classList.remove(&#x27;completed&#x27;);
+    updateNavigationButtons();
+}
+
+function updatePageCheckButtonState() {
+    const btn = document.querySelector(`.page-check-btn[data-page=&quot;${currentPage}&quot;]`);
+    if (!btn) return;
+    const answers = userAnswers[currentPage] || [];
+    const allFilled = pagesData[currentPage].words.every((_, idx) =&gt; answers[idx] &amp;&amp; answers[idx].trim() !== &#x27;&#x27;);
+    btn.disabled = !allFilled;
+}
+
+function attachCheckEvents() {
+    document.querySelectorAll(&#x27;.page-check-btn&#x27;).forEach(btn =&gt; { btn.replaceWith(btn.cloneNode(true)); });
+    document.querySelectorAll(&#x27;.page-check-btn&#x27;).forEach(btn =&gt; {
+        btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+            const pageIdx = parseInt(btn.dataset.page, 10);
+            if (pageIdx !== currentPage) return;
+            checkPageAnswers(pageIdx);
+        });
+    });
+}
+
+function checkPageAnswers(pageIdx) {
+    const page = pagesData[pageIdx];
+    let allOk = true;
+    for (let i = 0; i &lt; page.words.length; i++) {
+        const userAns = (userAnswers[pageIdx] &amp;&amp; userAnswers[pageIdx][i]) || &#x27;&#x27;;
+        const correctAns = page.words[i].answer;
+        const isCorrect = userAns.trim().toLowerCase() === correctAns.toLowerCase();
+        const inp = document.querySelector(`.answer-input[data-page=&quot;${pageIdx}&quot;][data-word=&quot;${i}&quot;]`);
+        if (inp) {
+            const iconSpan = inp.parentElement.querySelector(&#x27;.feedback-icon&#x27;);
+            if (isCorrect) {
+                inp.classList.add(&#x27;correct&#x27;);
+                inp.classList.remove(&#x27;incorrect&#x27;);
+                if (iconSpan) iconSpan.innerHTML = &#x27;&lt;i class=&quot;fas fa-check-circle&quot; style=&quot;color:#2e8b57;&quot;&gt;&lt;/i&gt;&#x27;;
+            } else {
+                allOk = false;
+                inp.classList.add(&#x27;incorrect&#x27;);
+                inp.classList.remove(&#x27;correct&#x27;);
+                if (iconSpan) iconSpan.innerHTML = &#x27;&lt;i class=&quot;fas fa-times-circle&quot; style=&quot;color:#d9534f;&quot;&gt;&lt;/i&gt;&#x27;;
+            }
+        }
+        const explDiv = document.getElementById(`expl-${pageIdx}-${i}`);
+        if (explDiv) {
+            const w = page.words[i];
+            if (!isCorrect &amp;&amp; userAns.trim()) {
+                explDiv.innerHTML = `&lt;h4&gt;&lt;i class=&quot;fas fa-info-circle&quot;&gt;&lt;/i&gt; Слово &lt;span class=&quot;word-to-change&quot;&gt;${w.base}&lt;/span&gt; → &lt;span class=&quot;correct-answer&quot;&gt;${w.answer}&lt;/span&gt;&lt;/h4&gt;&lt;div class=&quot;explanation-content&quot;&gt;&lt;div&gt;&lt;strong&gt;📖 Перевод:&lt;/strong&gt; ${w.translation}&lt;br&gt;&lt;span style=&quot;color:#b45309;&quot;&gt;Ваш ответ: ${userAns.trim()}&lt;/span&gt;&lt;br&gt;✅ Правильно: ${w.answer}&lt;/div&gt;&lt;div class=&quot;simple-rule&quot;&gt;&lt;strong&gt;🧠 Правило:&lt;/strong&gt; ${w.explanation}&lt;/div&gt;&lt;/div&gt;`;
+                explDiv.classList.add(&#x27;show&#x27;);
+            } else if (isCorrect) {
+                explDiv.innerHTML = `&lt;h4&gt;&lt;i class=&quot;fas fa-check-circle&quot; style=&quot;color:#2e8b57;&quot;&gt;&lt;/i&gt; Верно! ${w.base} → ${w.answer}&lt;/h4&gt;&lt;div class=&quot;explanation-content&quot;&gt;&lt;div&gt;&lt;strong&gt;Перевод:&lt;/strong&gt; ${w.translation}&lt;/div&gt;&lt;div class=&quot;simple-rule&quot;&gt;&lt;strong&gt;Правило:&lt;/strong&gt; ${w.explanation}&lt;/div&gt;&lt;/div&gt;`;
+                explDiv.classList.add(&#x27;show&#x27;);
+            } else {
+                explDiv.classList.remove(&#x27;show&#x27;);
+            }
+        }
+    }
+    pageEverChecked[pageIdx] = true;
+    if (allOk) {
+        pageCompleted[pageIdx] = true;
+        const statusSpan = document.querySelector(`#page-${pageIdx} .task-status`);
+        if (statusSpan) statusSpan.innerHTML = `&lt;span class=&quot;status-correct&quot;&gt;&lt;i class=&quot;fas fa-check-circle&quot;&gt;&lt;/i&gt; Выполнено!&lt;/span&gt;`;
+        document.getElementById(&#x27;error-message&#x27;).style.display = &#x27;none&#x27;;
+        const pageDiv = document.getElementById(`page-${pageIdx}`);
+        if (pageDiv) pageDiv.classList.add(&#x27;completed&#x27;);
+    } else {
+        pageCompleted[pageIdx] = false;
+        document.getElementById(&#x27;error-message&#x27;).style.display = &#x27;block&#x27;;
+        const statusSpan = document.querySelector(`#page-${pageIdx} .task-status`);
+        if (statusSpan) statusSpan.innerHTML = `&lt;span class=&quot;status-incorrect&quot;&gt;&lt;i class=&quot;fas fa-times-circle&quot;&gt;&lt;/i&gt; Есть ошибки&lt;/span&gt;`;
+    }
+    updateNavigationButtons();
+    checkAllCompleted();
+}
+
+function checkAllCompleted() {
+    const allDone = pageCompleted.every(v =&gt; v === true);
+    if (allDone &amp;&amp; !allPagesDone) {
+        allPagesDone = true;
+        document.getElementById(&#x27;completion-message&#x27;).style.display = &#x27;block&#x27;;
+        document.getElementById(&#x27;pages-container&#x27;).style.display = &#x27;none&#x27;;
+        document.querySelector(&#x27;.progress-container&#x27;).style.display = &#x27;none&#x27;;
+        document.getElementById(&#x27;progress-text&#x27;).style.display = &#x27;none&#x27;;
+        document.getElementById(&#x27;page-navigation&#x27;).style.display = &#x27;none&#x27;;
+        document.getElementById(&#x27;restart-btn&#x27;).style.display = &#x27;none&#x27;;
+        document.getElementById(&#x27;restart-page-btn&#x27;).style.display = &#x27;none&#x27;;
+        const totalScore = pageCompleted.filter(Boolean).length * 10;
+        document.getElementById(&#x27;score-display&#x27;).innerHTML = `🏆 Твой результат: ${totalScore} из ${pagesData.length * 10} баллов (${Math.round(totalScore / (pagesData.length * 10) * 100)}%)`;
+    }
+}
+
+function restartCurrentPage() {
+    userAnswers[currentPage] = [];
+    pageCompleted[currentPage] = false;
+    pageEverChecked[currentPage] = false;
+    document.getElementById(&#x27;error-message&#x27;).style.display = &#x27;none&#x27;;
+    renderPages();
+    updateNavigationButtons();
+    updateProgress();
+}
+
+function fullRestart() {
+    userAnswers = Array.from({ length: pagesData.length }, () =&gt; []);
+    pageCompleted = Array.from({ length: pagesData.length }, () =&gt; false);
+    pageEverChecked = Array.from({ length: pagesData.length }, () =&gt; false);
+    currentPage = 0;
+    allPagesDone = false;
+    reviewMode = false;
+    document.getElementById(&#x27;completion-message&#x27;).style.display = &#x27;none&#x27;;
+    document.getElementById(&#x27;pages-container&#x27;).style.display = &#x27;block&#x27;;
+    document.querySelector(&#x27;.progress-container&#x27;).style.display = &#x27;block&#x27;;
+    document.getElementById(&#x27;progress-text&#x27;).style.display = &#x27;block&#x27;;
+    document.getElementById(&#x27;page-navigation&#x27;).style.display = &#x27;flex&#x27;;
+    document.getElementById(&#x27;restart-btn&#x27;).style.display = &#x27;inline-flex&#x27;;
+    document.getElementById(&#x27;restart-page-btn&#x27;).style.display = &#x27;inline-flex&#x27;;
+    document.getElementById(&#x27;review-notice&#x27;).style.display = &#x27;none&#x27;;
+    document.getElementById(&#x27;restart-page-btn&#x27;).classList.remove(&#x27;hidden&#x27;);
+    document.getElementById(&#x27;restart-btn&#x27;).classList.remove(&#x27;hidden&#x27;);
+    renderPages();
+    updateProgress();
+    updateNavigationButtons();
+}
+
+function enterReviewMode() {
+    reviewMode = true;
+    document.getElementById(&#x27;review-notice&#x27;).style.display = &#x27;block&#x27;;
+    document.getElementById(&#x27;restart-page-btn&#x27;).classList.add(&#x27;hidden&#x27;);
+    document.getElementById(&#x27;restart-btn&#x27;).classList.add(&#x27;hidden&#x27;);
+    document.getElementById(&#x27;view-all-btn&#x27;).classList.add(&#x27;hidden&#x27;);
+    renderPages();
+}
+
+function updateProgress() {
+    const percent = ((currentPage + 1) / pagesData.length) * 100;
+    document.getElementById(&#x27;progress-bar&#x27;).style.width = `${percent}%`;
+    document.getElementById(&#x27;progress-text&#x27;).innerHTML = `Страница ${currentPage + 1} из ${pagesData.length} · свободный переход`;
+}
+
+function updateNavigationButtons() {
+    const navDiv = document.getElementById(&#x27;page-navigation&#x27;);
+    navDiv.innerHTML = &#x27;&#x27;;
+    for (let i = 0; i &lt; pagesData.length; i++) {
+        const btn = document.createElement(&#x27;button&#x27;);
+        btn.className = &#x27;page-btn&#x27;;
+        if (i === currentPage &amp;&amp; !reviewMode) btn.classList.add(&#x27;active&#x27;);
+        if (pageCompleted[i]) btn.classList.add(&#x27;completed&#x27;);
+        btn.innerHTML = `&lt;i class=&quot;fas fa-${pageCompleted[i] ? &#x27;check-circle&#x27; : &#x27;file-alt&#x27;}&quot;&gt;&lt;/i&gt; ${i + 1}`;
+        btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+            if (reviewMode) {
+                if (pageCompleted[i]) {
+                    currentPage = i;
+                    renderPages();
+                    updateProgress();
+                }
+            } else {
+                currentPage = i;
+                renderPages();
+                updateProgress();
+                updateNavigationButtons();
+            }
+        });
+        navDiv.appendChild(btn);
+    }
+    if (!reviewMode &amp;&amp; pageCompleted.some(Boolean)) document.getElementById(&#x27;view-all-btn&#x27;).classList.remove(&#x27;hidden&#x27;);
+    else document.getElementById(&#x27;view-all-btn&#x27;).classList.add(&#x27;hidden&#x27;);
+}
+
+document.getElementById(&#x27;restart-page-btn&#x27;).addEventListener(&#x27;click&#x27;, restartCurrentPage);
+document.getElementById(&#x27;restart-btn&#x27;).addEventListener(&#x27;click&#x27;, fullRestart);
+document.getElementById(&#x27;view-all-btn&#x27;).addEventListener(&#x27;click&#x27;, enterReviewMode);
+document.getElementById(&#x27;restart-from-completion&#x27;).addEventListener(&#x27;click&#x27;, fullRestart);
+document.getElementById(&#x27;review-pages&#x27;).addEventListener(&#x27;click&#x27;, enterReviewMode);
+
+fullRestart();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+            </div>
+        </section>
+
+        <section class="panel" id="panel-grammar">
+            <div class="iframe-holder">
+                <iframe id="frame-grammar" title="Grammar" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover&quot;&gt;
+    &lt;title&gt;ОГЭ: Грамматика · Weather and climate&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css&quot;&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+            font-family: &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: #eef9f7;
+            margin: 0;
+            padding: 12px;
+            color: #1f3a37;
+            line-height: 1.4;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fbfffe;
+            border-radius: 28px;
+            padding: 16px 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #bfe9e2;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2ec8b6;
+            padding-bottom: 12px;
+        }
+        h1 {
+            color: #138c80;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0 0 5px 0;
+        }
+        .subtitle {
+            background: #def8f3;
+            border-radius: 40px;
+            padding: 6px 14px;
+            display: inline-block;
+            font-weight: bold;
+            color: #12756c;
+            font-size: 1rem;
+            border: 1px solid #a9e7de;
+        }
+        .instructions {
+            background: #edfdfa;
+            padding: 12px 16px;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #2ec8b6;
+            font-size: 0.9rem;
+        }
+        .page {
+            background: #f7fffd;
+            padding: 16px 14px;
+            border-radius: 24px;
+            margin-bottom: 24px;
+            border: 2px solid #bfe9e2;
+            transition: all 0.2s;
+            display: none;
+        }
+        .page.active {
+            display: block;
+            border-color: #22b8a7;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+        .page.completed {
+            background: #f2faec;
+            border-color: #8ec88d;
+        }
+        .page-number {
+            background: #2ec8b6;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            margin-right: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-size: 1rem;
+        }
+        .text-content {
+            font-size: 1rem;
+            line-height: 1.62;
+            background: #ffffff;
+            padding: 12px 14px;
+            border-radius: 20px;
+            overflow-x: auto;
+        }
+        .word-to-change {
+            background: #def8f3;
+            font-weight: 700;
+            color: #12756c;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-right: 4px;
+            border: 1px solid #a9e7de;
+            font-size: 0.9rem;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .input-container {
+            display: inline-block;
+            position: relative;
+            width: auto;
+            min-width: 110px;
+            max-width: 165px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .answer-input {
+            width: 100%;
+            padding: 8px 10px;
+            font-size: 0.9rem;
+            border: 2px solid #a7d9d2;
+            border-radius: 40px;
+            text-align: center;
+            background: white;
+            transition: 0.2s;
+        }
+        .answer-input:focus {
+            outline: none;
+            border-color: #22b8a7;
+            box-shadow: 0 0 0 3px #d7f5f0;
+        }
+        .correct { border-color: #2e8b57; background: #e6f4ea; }
+        .incorrect { border-color: #d9534f; background: #ffe6e5; }
+        .feedback-icon {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.9rem;
+        }
+        .explanation {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #f2fffc;
+            border-radius: 18px;
+            margin-top: 10px;
+            border-left: 4px solid #2ec8b6;
+        }
+        .explanation.show {
+            max-height: 650px;
+            padding: 12px 14px;
+            border: 1px solid #bfe9e2;
+        }
+        .explanation-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        @media (min-width: 640px) {
+            .explanation-content { flex-direction: row; gap: 16px; }
+            .explanation-content &gt; div { flex: 1; }
+        }
+        .hints-section {
+            background: #edfdfa;
+            padding: 10px 14px;
+            border-radius: 20px;
+            margin-top: 16px;
+        }
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .word-item {
+            background: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: bold;
+            color: #12756c;
+            border: 1px solid #a9e7de;
+            font-size: 0.85rem;
+        }
+        .page-check-btn {
+            background: #2ec8b6;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin: 16px auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: white;
+            width: 100%;
+            max-width: 310px;
+        }
+        .page-check-btn:active { transform: scale(0.97); background: #20b5a4; }
+        .page-check-btn:disabled { opacity: 0.5; transform: none; cursor: not-allowed; }
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0 12px;
+            flex-wrap: wrap;
+        }
+        button {
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            background: #ddf5f0;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            touch-action: manipulation;
+            color: #145a53;
+        }
+        button:active { transform: scale(0.96); background: #caeee7; }
+        .page-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .page-btn {
+            background: #eefaf8;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: bold;
+            border: 1px solid #bfe9e2;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .page-btn.active { background: #2ec8b6; color: white; border-color: #22b8a7; }
+        .page-btn.completed { background: #8bc34a; color: white; border-color: #6f9e3a; }
+        .progress-container { background: #dff4f0; height: 8px; border-radius: 12px; margin: 12px 0 8px; overflow: hidden; }
+        .progress-bar { background: #2ec8b6; width: 0%; height: 100%; border-radius: 12px; transition: width 0.3s; }
+        .progress-text { text-align: center; font-weight: bold; margin-bottom: 8px; font-size: 0.85rem; }
+        .status-correct, .status-incorrect, .status-empty {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .error-message {
+            background: #fff0ed;
+            border-left: 6px solid #e65c4f;
+            padding: 10px 14px;
+            border-radius: 18px;
+            margin: 12px 0;
+            display: none;
+            font-size: 0.85rem;
+        }
+        .completion-message {
+            text-align: center;
+            background: #e8f3df;
+            padding: 30px 20px;
+            border-radius: 36px;
+            display: none;
+            margin-top: 20px;
+        }
+        .celebration-text { font-size: 1.6rem; font-weight: bold; color: #138c80; }
+        .score-display { background: white; padding: 8px 16px; border-radius: 40px; display: inline-block; margin: 15px 0; font-size: 1rem; }
+        .hidden { display: none; }
+        .review-notice { background: #eefaf8; padding: 6px 14px; border-radius: 40px; text-align: center; margin-bottom: 16px; font-size: 0.85rem; display: none; }
+        .nav-controls { display: flex; justify-content: center; margin-top: 12px; gap: 15px; }
+        .correct-answer { background: #d9f0d0; padding: 2px 10px; border-radius: 30px; font-weight: bold; color: #2b6e3c; margin: 0 2px; font-size: 0.9rem; }
+        .simple-rule { font-size: 0.85rem; line-height: 1.4; color: #2c4a46; }
+        @media (max-width: 550px) {
+            .container { padding: 12px; }
+            .text-content { font-size: 0.95rem; }
+            .input-container { min-width: 85px; max-width: 120px; }
+            .answer-input { padding: 7px 8px; font-size: 0.85rem; }
+            .page-check-btn { padding: 10px 16px; font-size: 0.9rem; max-width: 250px; }
+            .page-btn { padding: 5px 14px; font-size: 0.8rem; }
+            h1 { font-size: 1.5rem; }
+            .word-to-change { font-size: 0.85rem; white-space: normal; }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;container&quot;&gt;
+    &lt;header&gt;
+        &lt;h1&gt;&lt;i class=&quot;fas fa-cloud-sun-rain&quot;&gt;&lt;/i&gt; Grammar Practice &lt;span style=&quot;font-size:1.5rem;&quot;&gt;🌦️❄️🌪️&lt;/span&gt;&lt;/h1&gt;
+        &lt;div class=&quot;subtitle&quot;&gt;ОГЭ: грамматика · тема «Weather and climate»&lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;div class=&quot;instructions&quot;&gt;
+        &lt;i class=&quot;fas fa-info-circle&quot;&gt;&lt;/i&gt; &lt;strong&gt;Как работать:&lt;/strong&gt; заполните все пропуски в тексте → нажмите «ПРОВЕРИТЬ ОТВЕТЫ».&lt;br&gt;
+        ✅ Всё верно — страница станет зелёной. ❌ Если есть ошибки, появятся пояснения с правилом.&lt;br&gt;
+        🔁 Можно начинать заново, а после проверки ответы и объяснения сохраняются.&lt;br&gt;
+        🎯 Когда задание будет выполнено полностью, появится итоговый экран.
+    &lt;/div&gt;
+
+    &lt;div id=&quot;review-notice&quot; class=&quot;review-notice&quot;&gt;&lt;i class=&quot;fas fa-eye&quot;&gt;&lt;/i&gt; Режим просмотра: страница с ответами и правилами&lt;/div&gt;
+
+    &lt;div class=&quot;page-navigation&quot; id=&quot;page-navigation&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;progress-container&quot;&gt;&lt;div class=&quot;progress-bar&quot; id=&quot;progress-bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;progress-text&quot; id=&quot;progress-text&quot;&gt;Страница 1 из 1&lt;/div&gt;
+
+    &lt;div id=&quot;pages-container&quot;&gt;&lt;/div&gt;
+
+    &lt;div class=&quot;controls&quot;&gt;
+        &lt;button id=&quot;restart-page-btn&quot;&gt;&lt;i class=&quot;fas fa-redo-alt&quot;&gt;&lt;/i&gt; Начать страницу заново&lt;/button&gt;
+        &lt;button id=&quot;restart-btn&quot;&gt;&lt;i class=&quot;fas fa-sync-alt&quot;&gt;&lt;/i&gt; Начать всё заново&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;nav-controls&quot;&gt;
+        &lt;button id=&quot;view-all-btn&quot; class=&quot;hidden&quot;&gt;&lt;i class=&quot;fas fa-eye&quot;&gt;&lt;/i&gt; Просмотреть ответы&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;error-message&quot; class=&quot;error-message&quot;&gt;
+        &lt;i class=&quot;fas fa-exclamation-triangle&quot;&gt;&lt;/i&gt; &lt;strong&gt;Есть ошибки!&lt;/strong&gt; Исправьте ответы и нажмите «ПРОВЕРИТЬ» снова.
+    &lt;/div&gt;
+    &lt;div id=&quot;completion-message&quot; class=&quot;completion-message&quot;&gt;
+        &lt;div class=&quot;celebration-text&quot;&gt;✨ Отлично! Задание выполнено! ✨&lt;/div&gt;
+        &lt;div&gt;&lt;i class=&quot;fas fa-trophy&quot; style=&quot;font-size: 2.5rem; color:#2ec8b6;&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;div class=&quot;score-display&quot; id=&quot;score-display&quot;&gt;&lt;/div&gt;
+        &lt;p&gt;Ты отлично потренировал грамматические формы по теме «Weather and climate».&lt;/p&gt;
+        &lt;button id=&quot;restart-from-completion&quot;&gt;&lt;i class=&quot;fas fa-redo&quot;&gt;&lt;/i&gt; Пройти заново&lt;/button&gt;
+        &lt;button id=&quot;review-pages&quot; style=&quot;margin-left: 12px;&quot;&gt;&lt;i class=&quot;fas fa-book-open&quot;&gt;&lt;/i&gt; Просмотреть ответы&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+    const pagesData = [
+        {
+            id: 1,
+            title: &quot;🌨️ Bad weather · Grammatical forms&quot;,
+            content: `It was a cold January day in York, Pennsylvania. Dr. James turned on the television to check on the weather. The weatherman said that it was going to stay cold for several days. According to him, the roads &lt;span class=&quot;word-to-change&quot;&gt;BE&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;0&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; very dangerous because of the snow and ice and he strongly recommended staying at home if at all possible. Dr. James &lt;span class=&quot;word-to-change&quot;&gt;NOT CAN&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;1&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; stay at home. He worked in a hospital and there were patients waiting for him there. He put on a sweater, jacket, gloves, boots and a hat, and opened his front door. Everything &lt;span class=&quot;word-to-change&quot;&gt;COVER&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;2&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; with snow. A cold wind blew inside. “Wow,” Dr. James said. “The weatherman was right! I wish I &lt;span class=&quot;word-to-change&quot;&gt;HAVE&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;3&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; a reindeer instead of my old car.” When Dr. James &lt;span class=&quot;word-to-change&quot;&gt;DRIVE&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;4&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; slowly to work, he saw an accident. He stopped and &lt;span class=&quot;word-to-change&quot;&gt;RUN&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;5&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; to the damaged car. There was a man and two &lt;span class=&quot;word-to-change&quot;&gt;CHILD&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;6&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; inside. “Is everyone okay?” Dr. James asked. “Yes, yes, we are fine,” answered the man. “I &lt;span class=&quot;word-to-change&quot;&gt;CALL&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;7&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt; 911 already. They are coming to help &lt;span class=&quot;word-to-change&quot;&gt;WE&lt;/span&gt; &lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;0&quot; data-word=&quot;8&quot; placeholder=&quot;...&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt;. It looks like we won’t get to school today.”`,
+            words: [
+                { base: &quot;BE&quot;, answer: &quot;would be&quot;, translation: &quot;будут&quot;, explanation: &quot;После said используется будущее в прошедшем: would be.&quot; },
+                { base: &quot;NOT CAN&quot;, answer: &quot;could not&quot;, alt: [&quot;couldn&#x27;t&quot;], translation: &quot;не мог&quot;, explanation: &quot;По контексту Past Simple: could not / couldn&#x27;t stay at home.&quot; },
+                { base: &quot;COVER&quot;, answer: &quot;was covered&quot;, translation: &quot;было покрыто&quot;, explanation: &quot;Пассивный залог в прошедшем: Everything was covered with snow.&quot; },
+                { base: &quot;HAVE&quot;, answer: &quot;had&quot;, translation: &quot;имел&quot;, explanation: &quot;После I wish для нереального желания в настоящем используем Past Simple: I wish I had...&quot; },
+                { base: &quot;DRIVE&quot;, answer: &quot;was driving&quot;, translation: &quot;ехал&quot;, explanation: &quot;Длительное действие в момент, когда он увидел аварию: was driving.&quot; },
+                { base: &quot;RUN&quot;, answer: &quot;ran&quot;, translation: &quot;побежал&quot;, explanation: &quot;Past Simple неправильного глагола: run → ran.&quot; },
+                { base: &quot;CHILD&quot;, answer: &quot;children&quot;, translation: &quot;детей&quot;, explanation: &quot;Неправильное множественное число: child → children.&quot; },
+                { base: &quot;CALL&quot;, answer: &quot;have called&quot;, alt: [&quot;&#x27;ve called&quot;], translation: &quot;уже позвонил&quot;, explanation: &quot;Already и результат к настоящему моменту → Present Perfect: have called.&quot; },
+                { base: &quot;WE&quot;, answer: &quot;us&quot;, translation: &quot;нам&quot;, explanation: &quot;После help нужно объектное местоимение: help us.&quot; }
+            ]
+        }
+    ];
+
+    let currentPage = 0;
+    let userAnswers = [[]];
+    let pageCompleted = [false];
+    let pageEverChecked = [false];
+    let allPagesDone = false;
+    let reviewMode = false;
+
+    function normalizeAnswer(str) {
+        return (str || &#x27;&#x27;).trim().toLowerCase().replace(/\s+/g, &#x27; &#x27;);
+    }
+
+    function isAnswerMatching(word, user) {
+        const userNorm = normalizeAnswer(user);
+        if (!userNorm) return false;
+        const accepted = [word.answer].concat(word.alt || []).map(normalizeAnswer);
+        return accepted.includes(userNorm);
+    }
+
+    function getDisplayAnswer(word) {
+        return [word.answer].concat(word.alt || []).join(&#x27; / &#x27;);
+    }
+
+    function saveAnswer(pageIdx, wordIdx, value) {
+        if (!userAnswers[pageIdx]) userAnswers[pageIdx] = [];
+        userAnswers[pageIdx][wordIdx] = value.trim();
+    }
+
+    function restoreExplanationsForPage(pageIdx) {
+        const page = pagesData[pageIdx];
+        for (let i = 0; i &lt; page.words.length; i++) {
+            const userAns = (userAnswers[pageIdx] &amp;&amp; userAnswers[pageIdx][i]) || &#x27;&#x27;;
+            const w = page.words[i];
+            const isCorrect = isAnswerMatching(w, userAns);
+            const explDiv = document.getElementById(`expl-${pageIdx}-${i}`);
+            if (!explDiv) continue;
+            if (userAns.trim() === &#x27;&#x27;) {
+                explDiv.classList.remove(&#x27;show&#x27;);
+                continue;
+            }
+            if (isCorrect) {
+                explDiv.innerHTML = `&lt;h4&gt;&lt;i class=&quot;fas fa-check-circle&quot; style=&quot;color:#2e8b57;&quot;&gt;&lt;/i&gt; Верно! ${w.base} → ${getDisplayAnswer(w)}&lt;/h4&gt;&lt;div class=&quot;explanation-content&quot;&gt;&lt;div&gt;&lt;strong&gt;Перевод:&lt;/strong&gt; ${w.translation}&lt;/div&gt;&lt;div class=&quot;simple-rule&quot;&gt;&lt;strong&gt;Правило:&lt;/strong&gt; ${w.explanation}&lt;/div&gt;&lt;/div&gt;`;
+            } else {
+                explDiv.innerHTML = `&lt;h4&gt;&lt;i class=&quot;fas fa-info-circle&quot;&gt;&lt;/i&gt; Слово &lt;span class=&quot;word-to-change&quot;&gt;${w.base}&lt;/span&gt; → &lt;span class=&quot;correct-answer&quot;&gt;${getDisplayAnswer(w)}&lt;/span&gt;&lt;/h4&gt;&lt;div class=&quot;explanation-content&quot;&gt;&lt;div&gt;&lt;strong&gt;📖 Перевод:&lt;/strong&gt; ${w.translation}&lt;br&gt;&lt;span style=&quot;color:#b45309;&quot;&gt;Ваш ответ: ${userAns.trim()}&lt;/span&gt;&lt;br&gt;✅ Правильно: ${getDisplayAnswer(w)}&lt;/div&gt;&lt;div class=&quot;simple-rule&quot;&gt;&lt;strong&gt;🧠 Правило:&lt;/strong&gt; ${w.explanation}&lt;/div&gt;&lt;/div&gt;`;
+            }
+            explDiv.classList.add(&#x27;show&#x27;);
+        }
+    }
+
+    function renderPages() {
+        const container = document.getElementById(&#x27;pages-container&#x27;);
+        container.innerHTML = &#x27;&#x27;;
+        for (let i = 0; i &lt; pagesData.length; i++) {
+            const page = pagesData[i];
+            const isActive = i === currentPage &amp;&amp; !reviewMode;
+            const showPage = (reviewMode &amp;&amp; pageCompleted[i]) || isActive;
+            const pageDiv = document.createElement(&#x27;div&#x27;);
+            pageDiv.className = `page ${pageCompleted[i] ? &#x27;completed&#x27; : &#x27;&#x27;} ${isActive ? &#x27;active&#x27; : &#x27;&#x27;}`;
+            pageDiv.id = `page-${i}`;
+            pageDiv.style.display = showPage ? &#x27;block&#x27; : &#x27;none&#x27;;
+
+            let statusHtml = &#x27;&#x27;;
+            if (pageCompleted[i]) statusHtml = `&lt;span class=&quot;status-correct&quot;&gt;&lt;i class=&quot;fas fa-check-circle&quot;&gt;&lt;/i&gt; Выполнено!&lt;/span&gt;`;
+            else if (!reviewMode &amp;&amp; i === currentPage) statusHtml = `&lt;span class=&quot;status-empty&quot;&gt;&lt;i class=&quot;far fa-hourglass-half&quot;&gt;&lt;/i&gt; Готов к проверке&lt;/span&gt;`;
+            else statusHtml = `&lt;span class=&quot;status-empty&quot;&gt;&lt;/span&gt;`;
+
+            let contentHtml = `&lt;div class=&quot;task-status&quot;&gt;${statusHtml}&lt;/div&gt;&lt;h3&gt;&lt;span class=&quot;page-number&quot;&gt;${page.id}&lt;/span&gt; ${page.title}&lt;/h3&gt;&lt;div class=&quot;text-content&quot;&gt;`;
+
+            if (reviewMode &amp;&amp; pageCompleted[i]) {
+                let reviewContent = page.content;
+                page.words.forEach((w, wi) =&gt; {
+                    const regex = new RegExp(`&lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;${i}&quot; data-word=&quot;${wi}&quot; placeholder=&quot;\\.\\.\\.&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt;`, &#x27;g&#x27;);
+                    reviewContent = reviewContent.replace(regex, `&lt;span class=&quot;correct-answer&quot;&gt;${getDisplayAnswer(w)}&lt;/span&gt;`);
+                });
+                contentHtml += reviewContent + `&lt;/div&gt;`;
+                pageDiv.innerHTML = contentHtml;
+                const explanationsContainer = document.createElement(&#x27;div&#x27;);
+                page.words.forEach(w =&gt; {
+                    const expl = document.createElement(&#x27;div&#x27;);
+                    expl.className = &#x27;explanation show&#x27;;
+                    expl.innerHTML = `&lt;h4&gt;&lt;i class=&quot;fas fa-graduation-cap&quot;&gt;&lt;/i&gt; Слово &lt;span class=&quot;word-to-change&quot;&gt;${w.base}&lt;/span&gt; → &lt;span class=&quot;correct-answer&quot;&gt;${getDisplayAnswer(w)}&lt;/span&gt;&lt;/h4&gt;&lt;div class=&quot;explanation-content&quot;&gt;&lt;div&gt;&lt;strong&gt;📖 Перевод:&lt;/strong&gt; ${w.translation}&lt;/div&gt;&lt;div class=&quot;simple-rule&quot;&gt;&lt;strong&gt;🧠 Простое правило:&lt;/strong&gt; ${w.explanation}&lt;/div&gt;&lt;/div&gt;`;
+                    explanationsContainer.appendChild(expl);
+                });
+                pageDiv.appendChild(explanationsContainer);
+            } else if (i === currentPage &amp;&amp; !reviewMode) {
+                contentHtml += page.content;
+                contentHtml += `&lt;/div&gt;&lt;div class=&quot;hints-section&quot;&gt;&lt;p&gt;&lt;i class=&quot;fas fa-lightbulb&quot;&gt;&lt;/i&gt; Слова для преобразования:&lt;/p&gt;&lt;div class=&quot;word-list&quot;&gt;`;
+                page.words.forEach(w =&gt; { contentHtml += `&lt;div class=&quot;word-item&quot;&gt;${w.base}&lt;/div&gt;`; });
+                contentHtml += `&lt;/div&gt;&lt;/div&gt;&lt;button class=&quot;page-check-btn&quot; data-page=&quot;${i}&quot;&gt;&lt;i class=&quot;fas fa-check-double&quot;&gt;&lt;/i&gt; ПРОВЕРИТЬ ОТВЕТЫ&lt;/button&gt;`;
+                pageDiv.innerHTML = contentHtml;
+                for (let wi = 0; wi &lt; page.words.length; wi++) {
+                    const explDiv = document.createElement(&#x27;div&#x27;);
+                    explDiv.id = `expl-${i}-${wi}`;
+                    explDiv.className = &#x27;explanation&#x27;;
+                    pageDiv.appendChild(explDiv);
+                }
+            } else {
+                let placeholderContent = page.content;
+                page.words.forEach((_, wi) =&gt; {
+                    const regex = new RegExp(`&lt;div class=&quot;input-container&quot;&gt;&lt;input type=&quot;text&quot; class=&quot;answer-input&quot; data-page=&quot;${i}&quot; data-word=&quot;${wi}&quot; placeholder=&quot;\\.\\.\\.&quot;&gt;&lt;div class=&quot;feedback-icon&quot;&gt;&lt;/div&gt;&lt;/div&gt;`, &#x27;g&#x27;);
+                    placeholderContent = placeholderContent.replace(regex, &#x27;[...]&#x27;);
+                });
+                contentHtml += placeholderContent + `&lt;/div&gt;`;
+                pageDiv.innerHTML = contentHtml;
+            }
+            container.appendChild(pageDiv);
+        }
+
+        if (!reviewMode) attachInputEventsAndFill();
+        attachCheckEvents();
+        updatePageCheckButtonState();
+        if (!reviewMode &amp;&amp; pageEverChecked[currentPage]) restoreExplanationsForPage(currentPage);
+    }
+
+    function attachInputEventsAndFill() {
+        document.querySelectorAll(&#x27;.answer-input&#x27;).forEach(inp =&gt; {
+            inp.removeEventListener(&#x27;input&#x27;, handleInput);
+            inp.addEventListener(&#x27;input&#x27;, handleInput);
+            const pg = parseInt(inp.dataset.page, 10);
+            const wd = parseInt(inp.dataset.word, 10);
+            if (userAnswers[pg] &amp;&amp; userAnswers[pg][wd]) inp.value = userAnswers[pg][wd];
+            const w = pagesData[pg].words[wd];
+            const cur = inp.value.trim();
+            if (cur &amp;&amp; isAnswerMatching(w, cur)) { inp.classList.add(&#x27;correct&#x27;); inp.classList.remove(&#x27;incorrect&#x27;); }
+            else if (cur) { inp.classList.add(&#x27;incorrect&#x27;); inp.classList.remove(&#x27;correct&#x27;); }
+            else { inp.classList.remove(&#x27;correct&#x27;, &#x27;incorrect&#x27;); }
+        });
+    }
+
+    function handleInput(e) {
+        const inp = e.target;
+        const pg = parseInt(inp.dataset.page, 10);
+        const wd = parseInt(inp.dataset.word, 10);
+        saveAnswer(pg, wd, inp.value);
+        inp.classList.remove(&#x27;correct&#x27;, &#x27;incorrect&#x27;);
+        const iconDiv = inp.parentElement.querySelector(&#x27;.feedback-icon&#x27;);
+        if (iconDiv) iconDiv.innerHTML = &#x27;&#x27;;
+        const explDiv = document.getElementById(`expl-${pg}-${wd}`);
+        if (explDiv) explDiv.classList.remove(&#x27;show&#x27;);
+        pageEverChecked[pg] = false;
+        if (pageCompleted[pg]) pageCompleted[pg] = false;
+        document.getElementById(&#x27;error-message&#x27;).style.display = &#x27;none&#x27;;
+        updatePageCheckButtonState();
+        const statusDiv = document.querySelector(`#page-${pg} .task-status`);
+        if (statusDiv &amp;&amp; pg === currentPage) statusDiv.innerHTML = `&lt;span class=&quot;status-empty&quot;&gt;&lt;i class=&quot;far fa-hourglass-half&quot;&gt;&lt;/i&gt; Готов к проверке&lt;/span&gt;`;
+        const pageDiv = document.getElementById(`page-${pg}`);
+        if (pageDiv) pageDiv.classList.remove(&#x27;completed&#x27;);
+        updateNavigationButtons();
+    }
+
+    function updatePageCheckButtonState() {
+        const btn = document.querySelector(`.page-check-btn[data-page=&quot;${currentPage}&quot;]`);
+        if (!btn) return;
+        const answers = userAnswers[currentPage] || [];
+        const allFilled = pagesData[currentPage].words.every((_, idx) =&gt; answers[idx] &amp;&amp; answers[idx].trim() !== &#x27;&#x27;);
+        btn.disabled = !allFilled;
+    }
+
+    function attachCheckEvents() {
+        document.querySelectorAll(&#x27;.page-check-btn&#x27;).forEach(btn =&gt; {
+            btn.replaceWith(btn.cloneNode(true));
+        });
+        document.querySelectorAll(&#x27;.page-check-btn&#x27;).forEach(btn =&gt; {
+            btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+                const pageIdx = parseInt(btn.dataset.page, 10);
+                if (pageIdx !== currentPage) return;
+                checkPageAnswers(pageIdx);
+            });
+        });
+    }
+
+    function checkPageAnswers(pageIdx) {
+        const page = pagesData[pageIdx];
+        let allOk = true;
+        for (let i = 0; i &lt; page.words.length; i++) {
+            const userAns = (userAnswers[pageIdx] &amp;&amp; userAnswers[pageIdx][i]) || &#x27;&#x27;;
+            const w = page.words[i];
+            const isCorrect = isAnswerMatching(w, userAns);
+            const inp = document.querySelector(`.answer-input[data-page=&quot;${pageIdx}&quot;][data-word=&quot;${i}&quot;]`);
+            if (inp) {
+                const iconSpan = inp.parentElement.querySelector(&#x27;.feedback-icon&#x27;);
+                if (isCorrect) {
+                    inp.classList.add(&#x27;correct&#x27;);
+                    inp.classList.remove(&#x27;incorrect&#x27;);
+                    if (iconSpan) iconSpan.innerHTML = &#x27;&lt;i class=&quot;fas fa-check-circle&quot; style=&quot;color:#2e8b57;&quot;&gt;&lt;/i&gt;&#x27;;
+                } else {
+                    allOk = false;
+                    inp.classList.add(&#x27;incorrect&#x27;);
+                    inp.classList.remove(&#x27;correct&#x27;);
+                    if (iconSpan) iconSpan.innerHTML = &#x27;&lt;i class=&quot;fas fa-times-circle&quot; style=&quot;color:#d9534f;&quot;&gt;&lt;/i&gt;&#x27;;
+                }
+            }
+            const explDiv = document.getElementById(`expl-${pageIdx}-${i}`);
+            if (explDiv) {
+                if (!isCorrect &amp;&amp; userAns.trim()) {
+                    explDiv.innerHTML = `&lt;h4&gt;&lt;i class=&quot;fas fa-info-circle&quot;&gt;&lt;/i&gt; Слово &lt;span class=&quot;word-to-change&quot;&gt;${w.base}&lt;/span&gt; → &lt;span class=&quot;correct-answer&quot;&gt;${getDisplayAnswer(w)}&lt;/span&gt;&lt;/h4&gt;&lt;div class=&quot;explanation-content&quot;&gt;&lt;div&gt;&lt;strong&gt;📖 Перевод:&lt;/strong&gt; ${w.translation}&lt;br&gt;&lt;span style=&quot;color:#b45309;&quot;&gt;Ваш ответ: ${userAns.trim()}&lt;/span&gt;&lt;br&gt;✅ Правильно: ${getDisplayAnswer(w)}&lt;/div&gt;&lt;div class=&quot;simple-rule&quot;&gt;&lt;strong&gt;🧠 Правило:&lt;/strong&gt; ${w.explanation}&lt;/div&gt;&lt;/div&gt;`;
+                    explDiv.classList.add(&#x27;show&#x27;);
+                } else if (isCorrect) {
+                    explDiv.innerHTML = `&lt;h4&gt;&lt;i class=&quot;fas fa-check-circle&quot; style=&quot;color:#2e8b57;&quot;&gt;&lt;/i&gt; Верно! ${w.base} → ${getDisplayAnswer(w)}&lt;/h4&gt;&lt;div class=&quot;explanation-content&quot;&gt;&lt;div&gt;&lt;strong&gt;Перевод:&lt;/strong&gt; ${w.translation}&lt;/div&gt;&lt;div class=&quot;simple-rule&quot;&gt;&lt;strong&gt;Правило:&lt;/strong&gt; ${w.explanation}&lt;/div&gt;&lt;/div&gt;`;
+                    explDiv.classList.add(&#x27;show&#x27;);
+                } else {
+                    explDiv.classList.remove(&#x27;show&#x27;);
+                }
+            }
+        }
+        pageEverChecked[pageIdx] = true;
+        if (allOk) {
+            pageCompleted[pageIdx] = true;
+            const statusSpan = document.querySelector(`#page-${pageIdx} .task-status`);
+            if (statusSpan) statusSpan.innerHTML = `&lt;span class=&quot;status-correct&quot;&gt;&lt;i class=&quot;fas fa-check-circle&quot;&gt;&lt;/i&gt; Выполнено!&lt;/span&gt;`;
+            document.getElementById(&#x27;error-message&#x27;).style.display = &#x27;none&#x27;;
+            const pageDiv = document.getElementById(`page-${pageIdx}`);
+            if (pageDiv) pageDiv.classList.add(&#x27;completed&#x27;);
+        } else {
+            pageCompleted[pageIdx] = false;
+            document.getElementById(&#x27;error-message&#x27;).style.display = &#x27;block&#x27;;
+            const statusSpan = document.querySelector(`#page-${pageIdx} .task-status`);
+            if (statusSpan) statusSpan.innerHTML = `&lt;span class=&quot;status-incorrect&quot;&gt;&lt;i class=&quot;fas fa-times-circle&quot;&gt;&lt;/i&gt; Есть ошибки&lt;/span&gt;`;
+        }
+        updateNavigationButtons();
+        checkAllCompleted();
+    }
+
+    function checkAllCompleted() {
+        const allDone = pageCompleted.every(v =&gt; v === true);
+        if (allDone &amp;&amp; !allPagesDone) {
+            allPagesDone = true;
+            document.getElementById(&#x27;completion-message&#x27;).style.display = &#x27;block&#x27;;
+            document.getElementById(&#x27;pages-container&#x27;).style.display = &#x27;none&#x27;;
+            document.querySelector(&#x27;.progress-container&#x27;).style.display = &#x27;none&#x27;;
+            document.getElementById(&#x27;progress-text&#x27;).style.display = &#x27;none&#x27;;
+            document.getElementById(&#x27;page-navigation&#x27;).style.display = &#x27;none&#x27;;
+            document.getElementById(&#x27;restart-btn&#x27;).style.display = &#x27;none&#x27;;
+            document.getElementById(&#x27;restart-page-btn&#x27;).style.display = &#x27;none&#x27;;
+            const totalScore = 10;
+            document.getElementById(&#x27;score-display&#x27;).innerHTML = `🏆 Твой результат: ${totalScore} из 10 баллов (100%)`;
+        }
+    }
+
+    function restartCurrentPage() {
+        userAnswers[currentPage] = [];
+        pageCompleted[currentPage] = false;
+        pageEverChecked[currentPage] = false;
+        document.getElementById(&#x27;error-message&#x27;).style.display = &#x27;none&#x27;;
+        renderPages();
+        updateNavigationButtons();
+        updateProgress();
+    }
+
+    function fullRestart() {
+        userAnswers = [[]];
+        pageCompleted = [false];
+        pageEverChecked = [false];
+        currentPage = 0;
+        allPagesDone = false;
+        reviewMode = false;
+        document.getElementById(&#x27;completion-message&#x27;).style.display = &#x27;none&#x27;;
+        document.getElementById(&#x27;pages-container&#x27;).style.display = &#x27;block&#x27;;
+        document.querySelector(&#x27;.progress-container&#x27;).style.display = &#x27;block&#x27;;
+        document.getElementById(&#x27;progress-text&#x27;).style.display = &#x27;block&#x27;;
+        document.getElementById(&#x27;page-navigation&#x27;).style.display = &#x27;flex&#x27;;
+        document.getElementById(&#x27;restart-btn&#x27;).style.display = &#x27;inline-flex&#x27;;
+        document.getElementById(&#x27;restart-page-btn&#x27;).style.display = &#x27;inline-flex&#x27;;
+        document.getElementById(&#x27;review-notice&#x27;).style.display = &#x27;none&#x27;;
+        document.getElementById(&#x27;restart-page-btn&#x27;).classList.remove(&#x27;hidden&#x27;);
+        document.getElementById(&#x27;restart-btn&#x27;).classList.remove(&#x27;hidden&#x27;);
+        renderPages();
+        updateProgress();
+        updateNavigationButtons();
+    }
+
+    function enterReviewMode() {
+        reviewMode = true;
+        document.getElementById(&#x27;review-notice&#x27;).style.display = &#x27;block&#x27;;
+        document.getElementById(&#x27;restart-page-btn&#x27;).classList.add(&#x27;hidden&#x27;);
+        document.getElementById(&#x27;restart-btn&#x27;).classList.add(&#x27;hidden&#x27;);
+        document.getElementById(&#x27;view-all-btn&#x27;).classList.add(&#x27;hidden&#x27;);
+        document.getElementById(&#x27;completion-message&#x27;).style.display = &#x27;none&#x27;;
+        document.getElementById(&#x27;pages-container&#x27;).style.display = &#x27;block&#x27;;
+        document.querySelector(&#x27;.progress-container&#x27;).style.display = &#x27;none&#x27;;
+        document.getElementById(&#x27;progress-text&#x27;).style.display = &#x27;none&#x27;;
+        document.getElementById(&#x27;page-navigation&#x27;).style.display = &#x27;none&#x27;;
+        renderPages();
+    }
+
+    function updateProgress() {
+        document.getElementById(&#x27;progress-bar&#x27;).style.width = &#x27;100%&#x27;;
+        document.getElementById(&#x27;progress-text&#x27;).innerHTML = `Страница 1 из 1 · грамматика`;
+    }
+
+    function updateNavigationButtons() {
+        const navDiv = document.getElementById(&#x27;page-navigation&#x27;);
+        navDiv.innerHTML = &#x27;&#x27;;
+        for (let i = 0; i &lt; pagesData.length; i++) {
+            const btn = document.createElement(&#x27;button&#x27;);
+            btn.className = &#x27;page-btn&#x27;;
+            if (i === currentPage &amp;&amp; !reviewMode) btn.classList.add(&#x27;active&#x27;);
+            if (pageCompleted[i]) btn.classList.add(&#x27;completed&#x27;);
+            btn.innerHTML = `&lt;i class=&quot;fas fa-${pageCompleted[i] ? &#x27;check-circle&#x27; : &#x27;file-alt&#x27;}&quot;&gt;&lt;/i&gt; ${i + 1}`;
+            btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+                if (reviewMode) {
+                    if (pageCompleted[i]) {
+                        currentPage = i;
+                        renderPages();
+                        updateProgress();
+                    }
+                } else {
+                    currentPage = i;
+                    renderPages();
+                    updateProgress();
+                    updateNavigationButtons();
+                }
+            });
+            navDiv.appendChild(btn);
+        }
+        if (!reviewMode &amp;&amp; pageCompleted.some(Boolean)) document.getElementById(&#x27;view-all-btn&#x27;).classList.remove(&#x27;hidden&#x27;);
+        else document.getElementById(&#x27;view-all-btn&#x27;).classList.add(&#x27;hidden&#x27;);
+    }
+
+    document.getElementById(&#x27;restart-page-btn&#x27;).addEventListener(&#x27;click&#x27;, restartCurrentPage);
+    document.getElementById(&#x27;restart-btn&#x27;).addEventListener(&#x27;click&#x27;, fullRestart);
+    document.getElementById(&#x27;view-all-btn&#x27;).addEventListener(&#x27;click&#x27;, enterReviewMode);
+    document.getElementById(&#x27;restart-from-completion&#x27;).addEventListener(&#x27;click&#x27;, fullRestart);
+    document.getElementById(&#x27;review-pages&#x27;).addEventListener(&#x27;click&#x27;, enterReviewMode);
+
+    fullRestart();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+            </div>
+        </section>
+
+        <section class="panel" id="panel-email">
+            <div class="iframe-holder">
+                <iframe id="frame-email" title="Email" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover&quot;&gt;
+    &lt;title&gt;ОГЭ: Письмо · Weather&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css&quot;&gt;
+    &lt;style&gt;
+        * {
+            box-sizing: border-box;
+            font-family: &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            margin: 0;
+            padding: 14px;
+            background: #eef9f7;
+            color: #1f3a37;
+            line-height: 1.65;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fbfffe;
+            border-radius: 30px;
+            padding: 20px 22px 26px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 1px solid #bfe9e2;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 22px;
+            border-bottom: 3px solid #2ec8b6;
+            padding-bottom: 14px;
+        }
+        h1 {
+            color: #138c80;
+            font-size: 2.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 0 0 8px 0;
+        }
+        .subtitle {
+            background: #def8f3;
+            border-radius: 40px;
+            padding: 8px 18px;
+            display: inline-block;
+            font-weight: bold;
+            color: #12756c;
+            font-size: 1.15rem;
+            border: 1px solid #a9e7de;
+        }
+        .instructions {
+            background: #edfdfa;
+            padding: 16px 18px;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #2ec8b6;
+            font-size: 1.1rem;
+        }
+        .task-card, .email-card, .tips-card {
+            background: #f7fffd;
+            border: 2px solid #bfe9e2;
+            border-radius: 26px;
+            padding: 18px 16px;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #12756c;
+            margin: 0 0 14px 0;
+        }
+        .badge {
+            background: #2ec8b6;
+            color: white;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+            font-size: 1rem;
+        }
+        .email-box {
+            background: #ffffff;
+            border: 1px solid #bfe9e2;
+            border-radius: 22px;
+            padding: 16px;
+            line-height: 1.75;
+            font-size: 1.14rem;
+        }
+        .email-meta {
+            background: #eefaf8;
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            border: 1px solid #d1f0ea;
+            font-size: 1.05rem;
+        }
+        .meta-line {
+            margin: 4px 0;
+        }
+        .highlight {
+            background: #def8f3;
+            color: #12756c;
+            padding: 2px 10px;
+            border-radius: 14px;
+            border: 1px solid #a9e7de;
+            font-weight: 700;
+            display: inline-block;
+        }
+        .small {
+            font-size: 1.12rem;
+            color: #355b56;
+        }
+        .question-list, .check-list {
+            display: grid;
+            gap: 12px;
+            margin: 14px 0 0;
+        }
+        .question-item, .check-item {
+            background: #ffffff;
+            border: 1px solid #cfeee8;
+            border-radius: 20px;
+            padding: 13px 15px;
+            font-size: 1.1rem;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 14px; }
+            h1 { font-size: 1.7rem; }
+            .subtitle { font-size: 1rem; }
+            .section-title { font-size: 1.12rem; }
+            .instructions, .small, .question-item, .check-item, .email-box { font-size: 1rem; }
+            .email-meta { font-size: 0.96rem; }
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;container&quot;&gt;
+    &lt;header&gt;
+        &lt;h1&gt;&lt;i class=&quot;fas fa-envelope-open-text&quot;&gt;&lt;/i&gt; Writing Practice &lt;span style=&quot;font-size:1.5rem;&quot;&gt;☔🌦️🌈&lt;/span&gt;&lt;/h1&gt;
+        &lt;div class=&quot;subtitle&quot;&gt;ОГЭ: электронное письмо · тема «Weather»&lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;div class=&quot;instructions&quot;&gt;
+        &lt;i class=&quot;fas fa-info-circle&quot;&gt;&lt;/i&gt; &lt;strong&gt;Задание:&lt;/strong&gt; прочитай письмо от Peter и напиши ему ответ.&lt;br&gt;
+        В ответе нужно: &lt;strong&gt;ответить на 3 вопроса&lt;/strong&gt;, соблюдать &lt;strong&gt;нормы оформления личного письма&lt;/strong&gt; и написать примерно &lt;strong&gt;100–120 слов&lt;/strong&gt;. ☁️✉️
+    &lt;/div&gt;
+
+    &lt;div class=&quot;email-card&quot;&gt;
+        &lt;div class=&quot;section-title&quot;&gt;Письмо от Peter и вопросы 🌧️&lt;/div&gt;
+        &lt;div class=&quot;email-box&quot;&gt;
+            &lt;div class=&quot;email-meta&quot;&gt;
+                &lt;div class=&quot;meta-line&quot;&gt;&lt;strong&gt;From:&lt;/strong&gt; Peter@mail.uk&lt;/div&gt;
+                &lt;div class=&quot;meta-line&quot;&gt;&lt;strong&gt;To:&lt;/strong&gt; Russian_friend@oge.ru&lt;/div&gt;
+                &lt;div class=&quot;meta-line&quot;&gt;&lt;strong&gt;Subject:&lt;/strong&gt; Weather&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;span class=&quot;highlight&quot;&gt;…&lt;/span&gt; Today is Sunday, but I feel bored and unhappy. It’s already been raining hard for two days and there’s nothing to do at home.
+                &lt;span class=&quot;highlight&quot;&gt;…&lt;/span&gt;&lt;br&gt;&lt;br&gt;
+                What is your favourite season and why? What do you do when the weather is rainy? How do you usually spend your weekends?&lt;br&gt;&lt;br&gt;
+                &lt;span class=&quot;highlight&quot;&gt;…&lt;/span&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;question-list&quot;&gt;
+                &lt;div class=&quot;question-item&quot;&gt;&lt;strong&gt;1.&lt;/strong&gt; What is your favourite season and why? 🍂☀️❄️🌸&lt;/div&gt;
+                &lt;div class=&quot;question-item&quot;&gt;&lt;strong&gt;2.&lt;/strong&gt; What do you do when the weather is rainy? ☔📚🎬&lt;/div&gt;
+                &lt;div class=&quot;question-item&quot;&gt;&lt;strong&gt;3.&lt;/strong&gt; How do you usually spend your weekends? 🏡🚶🎨&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;tips-card&quot;&gt;
+        &lt;div class=&quot;section-title&quot;&gt;Проверь себя перед сдачей ✅&lt;/div&gt;
+        &lt;div class=&quot;check-list&quot;&gt;
+            &lt;div class=&quot;check-item&quot;&gt;✅ Есть обращение: &lt;strong&gt;Dear Peter,&lt;/strong&gt;&lt;/div&gt;
+            &lt;div class=&quot;check-item&quot;&gt;✅ Есть благодарность за письмо&lt;/div&gt;
+            &lt;div class=&quot;check-item&quot;&gt;✅ Даны ответы &lt;strong&gt;на все 3 вопроса&lt;/strong&gt;&lt;/div&gt;
+            &lt;div class=&quot;check-item&quot;&gt;✅ Есть завершающая фраза и подпись&lt;/div&gt;
+            &lt;div class=&quot;check-item&quot;&gt;✅ Объём примерно &lt;strong&gt;100–120 слов&lt;/strong&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+const tabs = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+
+function activateTab(name) {
+    tabs.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === name));
+    panels.forEach(panel => panel.classList.toggle('active', panel.id === 'panel-' + name));
+    try { localStorage.setItem('weather-active-tab', name); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(resizeAllFrames, 150);
+}
+
+tabs.forEach(btn => {
+    btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+});
+
+function resizeFrame(frame) {
+    if (!frame) return;
+    try {
+        const doc = frame.contentDocument || frame.contentWindow.document;
+        if (!doc || !doc.body) return;
+        frame.style.height = '200px';
+        const bodyHeight = doc.body.scrollHeight;
+        const htmlHeight = doc.documentElement ? doc.documentElement.scrollHeight : 0;
+        frame.style.height = Math.max(bodyHeight, htmlHeight, 900) + 'px';
+    } catch (e) {}
+}
+
+function resizeAllFrames() {
+    resizeFrame(document.getElementById('frame-word'));
+    resizeFrame(document.getElementById('frame-grammar'));
+    resizeFrame(document.getElementById('frame-email'));
+}
+
+window.addEventListener('load', () => {
+    const saved = (() => {
+        try { return localStorage.getItem('weather-active-tab'); } catch (e) { return null; }
+    })();
+    if (saved && document.querySelector('[data-tab="' + saved + '"]')) {
+        activateTab(saved);
+    }
+    resizeAllFrames();
+    setTimeout(resizeAllFrames, 400);
+    setTimeout(resizeAllFrames, 1200);
+});
+
+window.addEventListener('resize', resizeAllFrames);
+
+['frame-word','frame-grammar','frame-email'].forEach(id => {
+    const frame = document.getElementById(id);
+    frame.addEventListener('load', () => {
+        resizeFrame(frame);
+        setTimeout(() => resizeFrame(frame), 300);
+        setTimeout(() => resizeFrame(frame), 1200);
+    });
+});
+</script>
+</body>
+</html>
